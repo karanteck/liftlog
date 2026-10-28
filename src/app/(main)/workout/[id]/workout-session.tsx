@@ -493,13 +493,20 @@ export function WorkoutSession({
       const next = [...prev];
       const ex = { ...next[exIdx], sets: [...next[exIdx].sets] };
       const lastSet = ex.sets[ex.sets.length - 1];
-      // Reps come from the same set number last time; weight carries from
-      // the set above so today's working weight (e.g. after progression) sticks
+      // Pre-fill from the same set number last time. If today's weight on the
+      // set above differs from last time's (e.g. progression accepted), keep
+      // today's weight instead so the change isn't undone
       const prevForSet = ex.previousSets[ex.sets.length];
+      const prevForLastSet = ex.previousSets[ex.sets.length - 1];
+      const weightChangedToday =
+        lastSet?.weight !== "" &&
+        lastSet?.weight !== undefined &&
+        parseFloat(lastSet.weight) !== prevForLastSet?.weight;
+      const prevWeight = prevForSet?.weight?.toString();
       ex.sets.push({
         dbId: null,
         setNumber: ex.sets.length + 1,
-        weight: lastSet?.weight || prevForSet?.weight?.toString() || "",
+        weight: (weightChangedToday ? lastSet.weight : prevWeight) ?? lastSet?.weight ?? "",
         reps: prevForSet?.reps?.toString() ?? lastSet?.reps ?? "",
         rpe: "",
         duration: lastSet?.duration ?? "",
