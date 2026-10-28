@@ -493,11 +493,14 @@ export function WorkoutSession({
       const next = [...prev];
       const ex = { ...next[exIdx], sets: [...next[exIdx].sets] };
       const lastSet = ex.sets[ex.sets.length - 1];
+      // Reps come from the same set number last time; weight carries from
+      // the set above so today's working weight (e.g. after progression) sticks
+      const prevForSet = ex.previousSets[ex.sets.length];
       ex.sets.push({
         dbId: null,
         setNumber: ex.sets.length + 1,
-        weight: lastSet?.weight ?? "",
-        reps: lastSet?.reps ?? "",
+        weight: lastSet?.weight || prevForSet?.weight?.toString() || "",
+        reps: prevForSet?.reps?.toString() ?? lastSet?.reps ?? "",
         rpe: "",
         duration: lastSet?.duration ?? "",
         distance: lastSet?.distance ?? "",
