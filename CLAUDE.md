@@ -397,6 +397,17 @@ In-gym bug fixes (all done — 4 fixes from workout session feedback):
    New files: `src/components/rest-timer-provider.tsx`,
    `src/components/layout-rest-timer.tsx`
 
+Added-set pre-fill fix (done):
+- "+ Add set" used to copy the set above, so sets beyond the routine
+  default (e.g. sets 4–6 when the routine has 3) never showed last
+  session's numbers. `addSet` in `workout-session.tsx` now pre-fills
+  from the same set number last time. Weight uses last time's value
+  unless the set above already differs from last time's weight (e.g.
+  progression accepted), in which case today's weight carries. Falls
+  back to copying the set above when last time had fewer sets.
+- Workouts still open with the routine's default set count (user's
+  choice); only manually added sets pull from last time.
+
 Housekeeping (all done):
 - Middleware → proxy rename completed (`src/proxy.ts`), no deprecation warning
 - Weekly digest route try-catch kept as safety net, indentation fixed
