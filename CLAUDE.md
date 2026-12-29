@@ -408,6 +408,13 @@ Added-set pre-fill fix (done):
 - Workouts still open with the routine's default set count (user's
   choice); only manually added sets pull from last time.
 
+Rest timer hidden behind keyboard fix (done):
+- The timer dropped to the bottom of the page when the keyboard opened,
+  which on iOS is behind the keyboard, so it vanished on the workout
+  screen while typing. It now shows as a slim bar (time + Skip) directly
+  above the keyboard, and returns to the full circle card when it closes.
+  `useKeyboard` in `use-keyboard-open.ts` supplies the keyboard offset.
+
 Housekeeping (all done):
 - Middleware → proxy rename completed (`src/proxy.ts`), no deprecation warning
 - Weekly digest route try-catch kept as safety net, indentation fixed
