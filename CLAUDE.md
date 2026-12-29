@@ -392,7 +392,7 @@ In-gym bug fixes (all done — 4 fixes from workout session feedback):
    Persisted to localStorage, survives navigation and page refresh.
    Wall-clock math (`Date.now() - startedAt`) instead of decrementing
    counter — accurate after unmount+remount. Timer also adjusts
-   position when keyboard is open (drops below hidden nav). Timer
+   when keyboard is open (see rest timer keyboard fix below). Timer
    dismissed on workout finish.
    New files: `src/components/rest-timer-provider.tsx`,
    `src/components/layout-rest-timer.tsx`
