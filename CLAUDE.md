@@ -392,7 +392,7 @@ In-gym bug fixes (all done — 4 fixes from workout session feedback):
    Persisted to localStorage, survives navigation and page refresh.
    Wall-clock math (`Date.now() - startedAt`) instead of decrementing
    counter — accurate after unmount+remount. Timer also adjusts
-   position when keyboard is open (drops below hidden nav). Timer
+   when keyboard is open (see rest timer keyboard fix below). Timer
    dismissed on workout finish.
    New files: `src/components/rest-timer-provider.tsx`,
    `src/components/layout-rest-timer.tsx`
@@ -407,6 +407,13 @@ Added-set pre-fill fix (done):
   back to copying the set above when last time had fewer sets.
 - Workouts still open with the routine's default set count (user's
   choice); only manually added sets pull from last time.
+
+Rest timer hidden behind keyboard fix (done):
+- The timer dropped to the bottom of the page when the keyboard opened,
+  which on iOS is behind the keyboard, so it vanished on the workout
+  screen while typing. It now shows as a slim bar (time + Skip) directly
+  above the keyboard, and returns to the full circle card when it closes.
+  `useKeyboard` in `use-keyboard-open.ts` supplies the keyboard offset.
 
 Housekeeping (all done):
 - Middleware → proxy rename completed (`src/proxy.ts`), no deprecation warning

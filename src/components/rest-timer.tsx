@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useKeyboardOpen } from "@/lib/use-keyboard-open";
+import { useKeyboard } from "@/lib/use-keyboard-open";
 
 const CIRCLE_SIZE = 120;
 const STROKE_WIDTH = 6;
@@ -21,7 +21,7 @@ export function RestTimer({
   const calcRemaining = () => duration - Math.floor((Date.now() - startedAt) / 1000);
   const [remaining, setRemaining] = useState(calcRemaining);
   const vibratedRef = useRef(false);
-  const keyboardOpen = useKeyboardOpen();
+  const keyboard = useKeyboard();
 
   useEffect(() => {
     const t = setInterval(() => setRemaining(calcRemaining()), 1000);
@@ -46,14 +46,35 @@ export function RestTimer({
   const secs = absRemaining % 60;
   const display = `${done ? "+" : ""}${mins}:${secs.toString().padStart(2, "0")}`;
 
-  const bottomStyle = keyboardOpen
-    ? "env(safe-area-inset-bottom, 0.5rem)"
-    : "calc(5rem + env(safe-area-inset-bottom))";
+  // The full card would cover the input being typed in, so show a slim bar
+  // directly above the keyboard instead.
+  if (keyboard.open) {
+    return (
+      <div
+        className="fixed left-4 right-4 z-50 bg-card rounded-xl shadow-lg ring-1 ring-foreground/10"
+        style={{ bottom: keyboard.inset + 8 }}
+      >
+        <div className="max-w-lg mx-auto flex items-center justify-between pl-4 pr-1">
+          <span className="text-sm text-muted-foreground font-medium">
+            {done ? "Rest complete" : "Rest"}
+          </span>
+          <span
+            className={`text-xl font-mono font-bold tabular-nums ${done ? "text-success" : "text-foreground"}`}
+          >
+            {display}
+          </span>
+          <Button size="sm" variant="ghost" className="text-sm h-11 px-4" onClick={onDismiss}>
+            {done ? "Dismiss" : "Skip"}
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
       className="fixed left-4 right-4 z-50 bg-card rounded-xl shadow-lg ring-1 ring-foreground/10 transition-all duration-200"
-      style={{ bottom: bottomStyle }}
+      style={{ bottom: "calc(5rem + env(safe-area-inset-bottom))" }}
     >
       <div className="max-w-lg mx-auto flex flex-col items-center py-5 gap-2">
         <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
